@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>펜실베이니아 주정부 공식 포털 (1975 RP)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f3f5f8;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .pa-navy { background-color: #0d233a; }
+    .pa-gold-border { border-top: 4px solid #c5a059; }
+    .pa-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .pa-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -12px rgba(13, 35, 58, 0.22);
+      border-color: #cbd5e1;
+    }
+    .tab-panel {
+      animation: panelFade 0.22s ease-out;
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-btn.active {
+      color: #ffffff;
+      border-bottom: 3px solid #c5a059;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="pa-navy pa-gold-border text-slate-200 text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <span>펜실베이니아 연방주 · 공식 주정부 포털 (1975 RP)</span>
+      <span class="tracking-wider text-slate-300">COMMONWEALTH OF PENNSYLVANIA</span>
+    </div>
+  </div>
+
+  <header class="pa-navy text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div id="header-logo-wrap" class="w-12 h-12 rounded-lg bg-white/10 border border-amber-300/40 flex items-center justify-center overflow-hidden shrink-0">
+          <span class="text-xs font-extrabold tracking-widest text-amber-300">PA</span>
+        </div>
+        <div>
+          <div class="text-[11px] tracking-[0.18em] text-amber-300 font-semibold">OFFICIAL STATE GOVERNMENT PORTAL</div>
+          <h1 id="header-title" class="text-xl sm:text-2xl font-extrabold tracking-tight">펜실베이니아 주정부</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="export-json-btn" type="button" class="px-3 py-2 rounded-md bg-white/10 hover:bg-white/20 border border-white/20 text-slate-100 text-xs font-semibold transition">
+          백업 내보내기
+        </button>
+        <button id="open-admin-btn" type="button" class="px-3.5 py-2 rounded-md bg-amber-500/20 hover:bg-amber-500/30 border border-amber-300/50 text-amber-200 text-xs font-semibold transition">
+          관리자 편집 모드
+        </button>
+      </div>
+    </div>
+    <nav class="border-t border-white/10 bg-[#09192a]">
+      <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto gap-1 text-sm font-semibold">
+        <button type="button" data-tab="home" class="tab-btn active px-4 py-3 whitespace-nowrap">홈</button>
+        <button type="button" data-tab="laws" class="tab-btn px-4 py-3 whitespace-nowrap text-slate-300 hover:text-white">법률·법령</button>
+        <button type="button" data-tab="orders" class="tab-btn px-4 py-3 whitespace-nowrap text-slate-300 hover:text-white">행정명령</button>
+        <button type="button" data-tab="releases" class="tab-btn px-4 py-3 whitespace-nowrap text-slate-300 hover:text-white">보도자료·공지</button>
+        <button type="button" data-tab="orgs" class="tab-btn px-4 py-3 whitespace-nowrap text-slate-300 hover:text-white">정부 조직</button>
+        <button type="button" data-tab="archive" class="tab-btn px-4 py-3 whitespace-nowrap text-slate-300 hover:text-white">기록 보관소</button>
+        <button type="button" data-tab="fed" class="tab-btn px-4 py-3 whitespace-nowrap text-slate-300 hover:text-white">연방준비은행</button>
+        <button type="button" data-tab="records" class="tab-btn px-4 py-3 whitespace-nowrap text-slate-300 hover:text-white">전과·영장</button>
+        <button type="button" data-tab="voters" class="tab-btn px-4 py-3 whitespace-nowrap text-slate-300 hover:text-white">유권자·선거</button>
+        <button type="button" data-tab="careers" class="tab-btn px-4 py-3 whitespace-nowrap text-slate-300 hover:text-white">채용공고</button>
+        <button type="button" data-tab="inquiry" class="tab-btn px-4 py-3 whitespace-nowrap text-slate-300 hover:text-white">주지사 문의</button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="toast-banner" class="hidden max-w-7xl w-full mx-auto px-4 pt-4">
+    <div class="rounded-lg bg-[#0d233a] text-amber-200 border border-amber-400/50 px-4 py-2.5 text-xs font-semibold flex items-center justify-between">
+      <span id="toast-text"></span>
+      <button id="toast-close-btn" type="button" class="text-slate-300 hover:text-white ml-4">닫기</button>
+    </div>
+  </div>
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 space-y-6 flex-1">
+    <section id="panel-home" class="tab-panel space-y-6">
+      <div class="rounded-2xl bg-gradient-to-r from-[#0d233a] via-[#133354] to-[#1d4670] text-white p-6 sm:p-9 shadow-lg border border-white/10">
+        <div class="grid md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-2">
+            <div id="hero-kicker" class="text-xs tracking-[0.16em] text-amber-300 font-semibold">OFFICIAL STATE GOVERNMENT PORTAL</div>
+            <h2 id="hero-title" class="text-2xl sm:text-4xl font-extrabold leading-tight whitespace-pre-line">펜실베이니아의
+공공 행정과 기록</h2>
+            <p id="hero-subtitle" class="text-sm text-slate-200 max-w-xl pt-1">
+              주정부의 법률, 행정명령, 공식 발표 및 정부 기록을 한곳에서 확인할 수 있는 공식 정보 포털입니다.
+            </p>
+          </div>
+          <div class="md:border-l md:border-white/20 md:pl-6 space-y-1">
+            <div id="hero-quote" class="font-bold text-base">정부의 투명성 · 공공 기록 · 시민을 위한 행정</div>
+            <div id="hero-quote-sub" class="text-xs tracking-wider text-slate-300">PUBLIC INFORMATION &amp; GOVERNMENT RECORDS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-6">
+          <div class="rounded-xl bg-white border border-slate-200 p-5 pa-card">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-bold text-slate-900">주지사 소개</h3>
+              <span class="text-[11px] font-semibold tracking-wider text-slate-400">OFFICE OF THE GOVERNOR</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 items-start">
+              <div id="gov-photo-wrap" class="w-32 h-36 rounded-lg border border-dashed border-slate-300 bg-slate-50 flex items-center justify-center text-xs text-slate-400 text-center p-2 shrink-0 overflow-hidden">
+                주지사 공식 사진<br />미등록
+              </div>
+              <div class="space-y-1.5">
+                <div id="gov-name" class="text-lg font-extrabold text-slate-900">에릭 브라이언트 스미스 (펜실베이니아 주지사)</div>
+                <div id="secretary-name" class="text-xs font-semibold text-slate-500">주 국무장관</div>
+                <p id="gov-bio" class="text-sm text-slate-600 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button type="button" data-jump="laws" class="text-left rounded-xl bg-white border border-slate-200 p-4 pa-card">
+              <div class="text-[10px] font-bold tracking-widest text-amber-700 mb-1">STATUTES</div>
+              <div class="font-bold text-sm text-slate-900">법률 및 법령</div>
+              <div class="text-xs text-slate-500 mt-1">제정 법률과 입법 기록 확인</div>
+            </button>
+            <button type="button" data-jump="orders" class="text-left rounded-xl bg-white border border-slate-200 p-4 pa-card">
+              <div class="text-[10px] font-bold tracking-widest text-amber-700 mb-1">EXECUTIVE</div>
+              <div class="font-bold text-sm text-slate-900">행정명령</div>
+              <div class="text-xs text-slate-500 mt-1">주지사 행정명령 열람</div>
+            </button>
+            <button type="button" data-jump="releases" class="text-left rounded-xl bg-white border border-slate-200 p-4 pa-card">
+              <div class="text-[10px] font-bold tracking-widest text-amber-700 mb-1">GAZETTE</div>
+              <div class="font-bold text-sm text-slate-900">보도자료 및 공지</div>
+              <div class="text-xs text-slate-500 mt-1">주정부 공식 발표 확인</div>
+            </button>
+            <button type="button" data-jump="archive" class="text-left rounded-xl bg-white border border-slate-200 p-4 pa-card">
+              <div class="text-[10px] font-bold tracking-widest text-amber-700 mb-1">ARCHIVES</div>
+              <div class="font-bold text-sm text-slate-900">정부 기록 보관소</div>
+              <div class="text-xs text-slate-500 mt-1">행정 기록과 과거 자료</div>
+            </button>
+          </div>
+
+          <div class="rounded-xl bg-white border border-slate-200 p-5 pa-card">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-bold text-slate-900">최근 정부 발표</h3>
+              <button type="button" data-jump="releases" class="text-xs font-semibold text-slate-700 border border-slate-300 rounded-md px-3 py-1.5 hover:bg-slate-50">전체 보기 →</button>
+            </div>
+            <div id="home-recent-releases" class="space-y-3"></div>
+          </div>
+
+          <div class="rounded-xl bg-white border border-slate-200 p-5 pa-card">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-bold text-slate-900">최근 제정 법률</h3>
+              <button type="button" data-jump="laws" class="text-xs font-semibold text-slate-700 border border-slate-300 rounded-md px-3 py-1.5 hover:bg-slate-50">전체 보기 →</button>
+            </div>
+            <div id="home-recent-laws" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="rounded-xl bg-white border border-slate-200 p-5 pa-card">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-bold text-slate-900">정부 기록 현황</h3>
+              <span class="text-xs text-slate-400">등록 자료 기준</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-lg bg-slate-50 p-3.5 border border-slate-100">
+                <div id="stat-total" class="text-2xl font-extrabold text-slate-900">0</div>
+                <div class="text-xs text-slate-500 mt-0.5">전체 기록</div>
+              </div>
+              <div class="rounded-lg bg-slate-50 p-3.5 border border-slate-100">
+                <div id="stat-laws" class="text-2xl font-extrabold text-slate-900">0</div>
+                <div class="text-xs text-slate-500 mt-0.5">법률</div>
+              </div>
+              <div class="rounded-lg bg-slate-50 p-3.5 border border-slate-100">
+                <div id="stat-orders" class="text-2xl font-extrabold text-slate-900">0</div>
+                <div class="text-xs text-slate-500 mt-0.5">행정명령</div>
+              </div>
+              <div class="rounded-lg bg-slate-50 p-3.5 border border-slate-100">
+                <div id="stat-releases" class="text-2xl font-extrabold text-slate-900">0</div>
+                <div class="text-xs text-slate-500 mt-0.5">발표·공지</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-white border border-slate-200 p-5 pa-card">
+            <h3 class="text-base font-bold text-slate-900 mb-3">주정부 안내</h3>
+            <div id="notice-box" class="rounded-r-lg border-l-4 border-[#c5a059] bg-amber-50/70 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+            <button type="button" data-jump="inquiry" class="mt-3 w-full py-2 rounded-md border border-amber-400/70 bg-amber-50 hover:bg-amber-100 text-amber-950 font-semibold text-xs transition">
+              주지사 직통 문의사항 제출 →
+            </button>
+          </div>
+
+          <div class="rounded-xl bg-white border border-slate-200 p-5 pa-card">
+            <h3 class="text-base font-bold text-slate-900">관리자 접속</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">사이트 관리 및 기록 등록</p>
+            <button id="home-admin-btn" type="button" class="w-full py-2.5 rounded-md bg-[#0d233a] hover:bg-[#153556] text-white font-semibold text-sm transition">
+              관리자 편집 모드 열기
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="custom-modules-wrap" class="space-y-4"></div>
+    </section>
+
+    <section id="panel-laws" class="tab-panel hidden rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold">법률 및 법령</h2>
+      <div id="list-laws" class="space-y-3"></div>
+    </section>
+
+    <section id="panel-orders" class="tab-panel hidden rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold">행정명령</h2>
+      <div id="list-orders" class="space-y-3"></div>
+    </section>
+
+    <section id="panel-releases" class="tab-panel hidden rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold">보도자료 및 공지</h2>
+      <div id="list-releases" class="space-y-3"></div>
+    </section>
+
+    <section id="panel-archive" class="tab-panel hidden rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold">정부 기록 보관소</h2>
+      <div id="list-archive" class="space-y-3"></div>
+    </section>
+
+    <section id="panel-orgs" class="tab-panel hidden rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <div class="text-[11px] font-bold tracking-[0.16em] text-amber-700">EXECUTIVE &amp; CABINET DEPARTMENTS</div>
+          <h2 class="text-xl font-extrabold text-slate-900">정부 조직</h2>
+          <p class="text-xs text-slate-500 mt-0.5">부처·기관별 관할 사무 및 개별 수정/편집 관리</p>
+        </div>
+        <form id="org-add-form" class="flex flex-wrap gap-2">
+          <input name="code" placeholder="코드 (예: GOV-01)" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs w-28" />
+          <input name="name" required placeholder="부처·기관명" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <input name="head" placeholder="장관·책임자" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs w-32" />
+          <input name="desc" required placeholder="역할 설명" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <button type="submit" class="px-3.5 py-1.5 rounded-md bg-[#0d233a] text-white text-xs font-semibold">+ 기관 추가</button>
+        </form>
+      </div>
+      <div id="orgs-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="panel-fed" class="tab-panel hidden rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-5">
+      <div>
+        <h2 class="text-lg font-bold">필라델피아 연방준비은행 (1975)</h2>
+        <p class="text-xs text-slate-500">할인율·연방기금금리·지급준비율 및 금고 준비금 현황</p>
+      </div>
+      <div id="fed-metrics" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      <form id="fed-form" class="grid sm:grid-cols-5 gap-2 border-t border-slate-200 pt-4">
+        <input name="discountRate" required placeholder="할인율 (예: 6.00%)" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+        <input name="fedFunds" required placeholder="연방기금금리 (예: 5.25%)" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+        <input name="reserveRatio" required placeholder="지급준비율 (예: 12.5%)" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+        <input name="vaultReserves" required placeholder="금고 준비금 (예: $1,420M)" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+        <button type="submit" class="rounded-md bg-[#0d233a] text-white font-semibold px-3 py-2 text-xs">금리·지표 반영</button>
+      </form>
+    </section>
+
+    <section id="panel-records" class="tab-panel hidden rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-6">
+      <div class="space-y-3">
+        <h2 class="text-lg font-bold">전과 기록 조회</h2>
+        <form id="criminal-add-form" class="grid sm:grid-cols-4 gap-2">
+          <input name="citizen" required placeholder="성명" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input name="charge" required placeholder="혐의" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input name="status" required placeholder="상태 (예: 집행유예)" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <button type="submit" class="rounded-md bg-[#0d233a] text-white font-semibold px-3 py-2 text-xs">+ 전과 등록</button>
+        </form>
+        <div id="criminal-list" class="space-y-2"></div>
+      </div>
+      <div class="space-y-3 border-t border-slate-200 pt-5">
+        <h3 class="text-base font-bold">수배·체포영장 보드</h3>
+        <form id="warrant-add-form" class="grid sm:grid-cols-4 gap-2">
+          <input name="suspect" required placeholder="대상자" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input name="reason" required placeholder="영장 사유" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input name="issuer" required placeholder="발부 기관" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <button type="submit" class="rounded-md bg-rose-700 text-white font-semibold px-3 py-2 text-xs">+ 영장 발부</button>
+        </form>
+        <div id="warrants-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <section id="panel-voters" class="tab-panel hidden rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-5">
+      <div class="rounded-xl bg-gradient-to-r from-[#0d233a] to-[#1b3f66] text-white p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="text-[11px] tracking-[0.18em] text-amber-300 font-bold">PHILADELPHIA METRO &amp; COMMONWEALTH BOARD</div>
+          <h2 class="text-xl font-extrabold mt-0.5">유권자·선거 현황판 (필라델피아 중심)</h2>
+          <p class="text-xs text-slate-200 mt-1">필라델피아 광역권 개표율, 등록 유권자 및 선거구 집계</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="rounded-lg bg-white/10 border border-white/15 px-3 py-2">
+            <div id="voter-total-reg" class="text-base font-extrabold text-amber-300">1,142,800</div>
+            <div class="text-[10px] text-slate-200">필라델피아 등록</div>
+          </div>
+          <div class="rounded-lg bg-white/10 border border-white/15 px-3 py-2">
+            <div id="voter-avg-turnout" class="text-base font-extrabold text-white">68.0%</div>
+            <div class="text-[10px] text-slate-200">평균 투표율</div>
+          </div>
+          <div class="rounded-lg bg-white/10 border border-white/15 px-3 py-2">
+            <div id="voter-precinct-count" class="text-base font-extrabold text-emerald-300">0</div>
+            <div class="text-[10px] text-slate-200">집계 선거구</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="text-sm font-bold text-slate-800">선거구·투표소 실시간 집계</div>
+        <form id="precinct-add-form" class="flex flex-wrap gap-2">
+          <input name="name" required placeholder="선거구·투표소명 (예: 필라델피아 4구)" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <input name="turnout" required placeholder="투표율 (예: 71%)" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <input name="status" required placeholder="상태 (예: 개표 완료)" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <button type="submit" class="rounded-md bg-[#c5a059] text-[#0d233a] font-bold px-3 py-1.5 text-xs">+ 선거구 추가</button>
+        </form>
+      </div>
+      <div id="precincts-grid" class="grid sm:grid-cols-3 gap-4"></div>
+    </section>
+
+    <section id="panel-careers" class="tab-panel hidden rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <div class="text-[11px] font-bold tracking-[0.16em] text-amber-700">CIVIL SERVICE &amp; PUBLIC APPOINTMENTS</div>
+          <h2 class="text-xl font-extrabold text-slate-900">주정부·필라델피아 채용공고 (1975)</h2>
+          <p class="text-xs text-slate-500 mt-0.5">공직 임용, 수사·행정 인력 및 전문 자문관 모집 요강</p>
+        </div>
+        <form id="job-add-form" class="grid sm:grid-cols-5 gap-2 w-full lg:w-auto">
+          <input name="title" required placeholder="직위·공고명" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <input name="dept" required placeholder="소속 기관" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <input name="location" required placeholder="근무지 (예: 필라델피아)" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <input name="salary" required placeholder="연봉/급여 (예: $14,800/yr)" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <button type="submit" class="rounded-md bg-[#0d233a] text-white font-semibold px-3 py-1.5 text-xs">+ 공고 등록</button>
+          <input name="grade" placeholder="직급·호봉 (예: GS-11 / 3호봉)" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <input name="employmentType" placeholder="고용형태 (예: 정규직 · 상근)" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <input name="deadline" placeholder="마감일 (예: 1975-08-30)" class="rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <input name="benefits" placeholder="복리후생 (예: 연금·관사·의료)" class="sm:col-span-2 rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <input name="qualifications" placeholder="지원자격" class="sm:col-span-2 rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <input name="contact" placeholder="접수처" class="sm:col-span-2 rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+          <input name="summary" required placeholder="자격 요건 및 담당 업무 요약" class="sm:col-span-3 rounded-md border border-slate-300 px-3 py-1.5 text-xs" />
+        </form>
+      </div>
+      <div id="jobs-list" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <section id="panel-inquiry" class="tab-panel hidden rounded-xl bg-white border border-slate-200 p-5 shadow-sm space-y-5">
+      <div class="rounded-xl border-l-4 border-[#c5a059] bg-amber-50/70 p-4">
+        <div class="text-xs font-extrabold text-amber-950">주지사 직통 민원·정책 문의 창구</div>
+        <p class="text-xs text-slate-700 mt-1">
+          접수된 문의사항은 <strong>에릭 브라이언트 스미스 주지사가 직접 열람하고 검토</strong>합니다.
+        </p>
+      </div>
+      <form id="inquiry-form" class="grid sm:grid-cols-3 gap-3">
+        <input name="sender" required placeholder="성명 또는 소속" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+        <input name="district" required placeholder="거주지 (예: 필라델피아 2구)" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+        <input name="subject" required placeholder="문의 제목" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+        <textarea name="message" rows="3" required placeholder="주지사께 전달할 문의·건의 내용을 입력하세요." class="sm:col-span-3 rounded-md border border-slate-300 px-3 py-2 text-xs"></textarea>
+        <button type="submit" class="sm:col-span-3 rounded-md bg-[#0d233a] hover:bg-[#153556] text-white font-semibold py-2.5 text-xs">주지사에게 문의 접수</button>
+      </form>
+      <div id="inquiries-list" class="space-y-3 border-t border-slate-200 pt-4"></div>
+    </section>
+  </main>
+
+  <footer class="pa-navy text-slate-300 text-xs mt-10">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <div id="footer-title" class="font-bold text-white text-sm">펜실베이니아 주정부</div>
+        <div id="footer-sub" class="text-slate-400">COMMONWEALTH OF PENNSYLVANIA</div>
+      </div>
+      <div id="footer-note">가상 RP 행정 포털 · 비공식 팬 프로젝트</div>
+    </div>
+  </footer>
+
+  <!-- 정부 조직 개별 수정 모달 -->
+  <div id="org-edit-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="text-lg font-extrabold text-slate-900">정부 조직 개별 수정</div>
+      <form id="org-edit-form" class="space-y-3">
+        <input type="hidden" name="index" />
+        <input name="code" placeholder="코드" class="w-full rounded-md border border-slate-300 px-3 py-2 text-xs" />
+        <input name="name" required placeholder="부처·기관명" class="w-full rounded-md border border-slate-300 px-3 py-2 text-xs" />
+        <input name="head" placeholder="장관·책임자" class="w-full rounded-md border border-slate-300 px-3 py-2 text-xs" />
+        <textarea name="desc" rows="3" required placeholder="역할 설명" class="w-full rounded-md border border-slate-300 px-3 py-2 text-xs"></textarea>
+        <div class="flex justify-end gap-2">
+          <button id="org-edit-cancel" type="button" class="px-4 py-2 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">취소</button>
+          <button type="submit" class="px-4 py-2 rounded-md bg-[#0d233a] text-white text-xs font-semibold">저장</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PIN 모달 -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="text-lg font-extrabold text-slate-900">관리자 PIN 인증</div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        기본 PIN은 <strong>4375</strong>이며, 7일마다 자동으로 초기화됩니다.
+      </p>
+      <input id="pin-input" type="password" maxlength="8" placeholder="PIN 입력 (4375)" class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" />
+      <div id="pin-error" class="text-xs text-rose-600 hidden">PIN이 일치하지 않습니다.</div>
+      <div class="flex justify-end gap-2">
+        <button id="pin-cancel-btn" type="button" class="px-4 py-2 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">취소</button>
+        <button id="pin-submit-btn" type="button" class="px-4 py-2 rounded-md bg-[#0d233a] text-white text-xs font-semibold">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 관리자 편집 모달 -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl space-y-5 my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">관리자 편집 콘솔</h2>
+          <p class="text-xs text-slate-500">기록 등록, 프로필·배너 수정, 권한 게시, 백업 가져오기/복원</p>
+        </div>
+        <button id="close-admin-btn" type="button" class="px-3 py-1.5 rounded-md bg-slate-100 hover:bg-slate-200 text-xs font-semibold">닫기</button>
+      </div>
+
+      <div class="rounded-lg border border-slate-200 p-4 space-y-3">
+        <div class="text-sm font-bold">새 정부 기록 등록</div>
+        <form id="record-add-form" class="grid sm:grid-cols-2 gap-3">
+          <select name="category" class="rounded-md border border-slate-300 px-3 py-2 text-xs">
+            <option value="laws">법률·법령</option>
+            <option value="orders">행정명령</option>
+            <option value="releases">보도자료·공지</option>
+            <option value="archive">기록 보관소</option>
+          </select>
+          <input name="code" required placeholder="문서번호 (예: PA-1975-002)" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input name="title" required placeholder="제목" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input name="dept" required placeholder="소관 기관" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <textarea name="summary" rows="2" required placeholder="요약 및 본문" class="sm:col-span-2 rounded-md border border-slate-300 px-3 py-2 text-xs"></textarea>
+          <button type="submit" class="sm:col-span-2 rounded-md bg-[#0d233a] text-white font-semibold py-2 text-xs">+ 기록 게시</button>
+        </form>
+      </div>
+
+      <div class="rounded-lg border border-slate-200 p-4 space-y-3">
+        <div class="text-sm font-bold">포털 로고 및 주지사 공식 사진 수정</div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input id="logo-url-input" placeholder="로고 이미지 URL" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input id="gov-photo-url-input" placeholder="주지사 사진 URL" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input id="gov-name-input" placeholder="주지사 이름" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input id="secretary-name-input" placeholder="주 국무장관" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input id="gov-bio-input" placeholder="주지사 소개" class="sm:col-span-2 rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <label class="text-xs text-slate-600">로고 파일 업로드: <input id="logo-file-input" type="file" accept="image/*" class="block mt-1 text-xs" /></label>
+          <label class="text-xs text-slate-600">주지사 사진 업로드: <input id="gov-file-input" type="file" accept="image/*" class="block mt-1 text-xs" /></label>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="save-branding-btn" type="button" class="px-4 py-2 rounded-md bg-[#0d233a] text-white text-xs font-semibold">이미지·소개 저장</button>
+          <button id="clear-images-btn" type="button" class="px-3 py-2 rounded-md bg-slate-100 text-slate-700 text-xs">사진 초기화</button>
+        </div>
+      </div>
+
+      <div class="rounded-lg border border-slate-200 p-4 space-y-3">
+        <div class="text-sm font-bold">히어로 배너 · 주정부 안내 · 하단 푸터 수정</div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input id="hero-kicker-input" placeholder="상단 영문 라벨" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input id="hero-quote-input" placeholder="우측 슬로건" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input id="hero-title-input" placeholder="히어로 제목 (줄바꿈은 /n)" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input id="hero-subtitle-input" placeholder="히어로 설명" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input id="notice-box-input" placeholder="주정부 안내 문구" class="sm:col-span-2 rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input id="footer-title-input" placeholder="하단 푸터 기관명" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+          <input id="footer-note-input" placeholder="하단 푸터 우측 문구" class="rounded-md border border-slate-300 px-3 py-2 text-xs" />
+        </div>
+        <button id="save-layout-btn" type="button" class="px-4 py-2 rounded-md bg-[#0d233a] text-white text-xs font-semibold">배너·안내·푸터 저장</button>
+      </div>
+
+      <div class="rounded-lg border-2 border-amber-300/80 bg-amber-50/40 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="text-sm font-extrabold text-[#0d233a]">별도 권한·공지 게시</div>
+          <span class="text-[11px] font-bold text-amber-800 bg-amber-200/70 px-2 py-0.5 rounded">PRIVILEGE BOARD</span>
+        </div>
+        <form id="privilege-post-form" class="grid sm:grid-cols-3 gap-2">
+          <input name="role" required placeholder="대상 권한·직책" class="rounded-md border border-slate-300 bg-white px-3 py-2 text-xs" />
+          <input name="scope" required placeholder="적용 범위" class="rounded-md border border-slate-300 bg-white px-3 py-2 text-xs" />
+          <button type="submit" class="rounded-md bg-[#0d233a] text-amber-300 font-bold px-3 py-2 text-xs">+ 권한 게시</button>
+          <textarea name="detail" rows="2" required placeholder="권한 부여 사유 및 효력 기간" class="sm:col-span-3 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs"></textarea>
+        </form>
+        <div id="privilege-posts-list" class="space-y-2"></div>
+      </div>
+
+      <div class="rounded-lg border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-sm font-bold">백업 가져오기/복원 · 감사 로그</div>
+          <div class="flex flex-wrap gap-2">
+            <label class="px-3 py-1.5 rounded-md bg-sky-100 text-sky-900 text-xs font-semibold cursor-pointer">
+              JSON 가져오기
+              <input id="import-json-input" type="file" accept="application/json,.json" class="hidden" />
+            </label>
+            <button id="restore-backup-btn" type="button" class="px-3 py-1.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-semibold">1975 RP 백업 복원</button>
+            <button id="force-pin-reset-btn" type="button" class="px-3 py-1.5 rounded-md bg-amber-100 text-amber-900 text-xs font-semibold">PIN 초기화(4375)</button>
+            <button id="factory-reset-btn" type="button" class="px-3 py-1.5 rounded-md bg-rose-100 text-rose-800 text-xs font-semibold">초기 리셋</button>
+          </div>
+        </div>
+        <div id="audit-logs" class="space-y-1.5 max-h-40 overflow-y-auto text-xs text-slate-600"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pa_rp_portal_state_v3';
+    const PIN_KEY = 'pa_rp_pin_meta_v1';
+    const ROTATION_MS = 7 * 24 * 60 * 60 * 1000;
+
+    const BACKUP_1975_RP = {
+      governorName: '에릭 브라이언트 스미스 (펜실베이니아 주지사)',
+      secretaryName: '주 국무장관',
+      governorBio: '1943년 펜실베이니아에서 출생. 1961년 대학교에 진학하여 학업을 이어갔으며, 미육군 중사(Sergeant)로 복무 후 전역했습니다. 이후 지방 행정과 주의회를 거쳐 정계에 입문한 뒤 펜실베이니아 주지사로 선출되어 1975년 주정부의 행정을 총괄하고 있습니다.',
+      governorImage: '',
+      logoImage: '',
+      heroKicker: 'OFFICIAL STATE GOVERNMENT PORTAL',
+      heroTitle: '펜실베이니아의\n공공 행정과 기록',
+      heroSubtitle: '주정부의 법률, 행정명령, 공식 발표 및 정부 기록을 한곳에서 확인할 수 있는 공식 정보 포털입니다.',
+      heroQuote: '정부의 투명성 · 공공 기록 · 시민을 위한 행정',
+      heroQuoteSub: 'PUBLIC INFORMATION & GOVERNMENT RECORDS',
+      noticeText: '이 웹사이트는 RP 세계관의 가상 펜실베이니아 주정부 포털입니다. 실제 미국 펜실베이니아 주정부의 공식 웹사이트가 아닙니다.',
+      footerTitle: '펜실베이니아 주정부',
+      footerSub: 'COMMONWEALTH OF PENNSYLVANIA',
+      footerNote: '가상 RP 행정 포털 · 비공식 팬 프로젝트',
+      records: {
+        laws: [{ id: 'L-1', code: 'PA-1975-001', title: '주정부 행정기록 보존법', dept: '입법부·주무부', summary: '1975년 회계연도 기준 모든 부처의 공문서, 입법안, 행정명령 사본을 기록보관소에 의무 이관하도록 규정합니다.' }],
+        orders: [{ id: 'O-1', code: 'EO-75-01', title: '주청사 보안 및 공직기강 확립 명령', dept: '주지사실', summary: '해리스버그 주청사 출입 통제 및 공직자 윤리 점검을 즉시 시행합니다.' }],
+        releases: [{ id: 'R-1', code: 'PR-75-04', title: '1975년 하반기 경제·재정 브리핑', dept: '공보실', summary: '필라델피아·피츠버그 산업지표와 주 예산 집행 현황을 공식 공고합니다.' }],
+        archive: [{ id: 'A-1', code: 'AR-1975-12', title: '초기 주정부 포털 백업 원장', dept: '기록보관소', summary: 'pennsylvania-1975-rp-backup.json 기준 복원 스냅샷 기록입니다.' }]
+      },
+      orgs: [
+        { code: 'GOV-01', name: '주지사실 (Office of the Governor)', head: '에릭 B. 스미스', desc: '주 행정 총괄, 행정명령 발령 및 의회 연락' },
+        { code: 'DOS-02', name: '주 국무부 (Department of State)', head: '주 국무장관', desc: '선거 관리, 법인 등기, 공식 인장 보관' },
+        { code: 'AG-03', name: '법무부·주경찰 (Attorney General / PSP)', head: '주 법무장관', desc: '치안 유지, 수사 공조, 영장 원장 관리' }
+      ],
+      jobs: [
+        {
+          id: 'J-1',
+          title: '필라델피아 항만·세관 수석 감사관',
+          dept: '주 재무감사원',
+          location: '필라델피아',
+          salary: '$16,400/yr (월 약 $1,366)',
+          grade: 'GS-12 · 2호봉',
+          employmentType: '정규 공직 (상근)',
+          benefits: '주 공무원 연금, 의료보험, 관세청 출장일당',
+          qualifications: '회계·재정 경력 5년 이상, 감사 보고서 작성 가능자',
+          contact: '필라델피아 델라웨어 청사 인사과 (내선 412)',
+          deadline: '1975-09-15',
+          summary: '델라웨어강 항만 물류 장부 감사 및 관세 보고서 작성.'
+        }
+      ],
+      privileges: [{ id: 'P-1', role: '필라델피아 연준 연락관', scope: '금고 준비금·통화 보고 열람', detail: '주지사 인가 하에 1975년 분기별 유동성 브리핑 접근 권한 부여.' }],
+      inquiries: [{ id: 'Q-1', sender: '마틴 켈러', district: '필라델피아 3구', subject: '항만 야간 조명 및 치안 강화 건의', message: '부두 인근 순찰 증강을 요청드립니다. (주지사 열람 완료)' }],
+      fed: { discountRate: '6.00%', fedFunds: '5.25%', reserveRatio: '12.5%', vaultReserves: '$1,420M' },
+      criminals: [{ id: 'C-1', citizen: 'Arthur Pendelton', charge: '공문서 위조 미수', status: '보호관찰' }],
+      warrants: [{ id: 'W-1', suspect: 'Unknown Dock Worker', reason: '항만 물류 절도 조사 출석요구', issuer: '필라델피아 지검' }],
+      precincts: [
+        { name: '필라델피아 1선거구', turnout: '68%', status: '개표 완료' },
+        { name: '피츠버그 중앙구', turnout: '64%', status: '집계 중' },
+        { name: '해리스버그 청사구', turnout: '72%', status: '개표 완료' }
+      ],
+      customModules: []
+    };
+
+    function showToast(msg) {
+      const wrap = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-text');
+      if (!wrap || !text) return;
+      text.textContent = msg;
+      wrap.classList.remove('hidden');
+    }
+
+    function loadPinMeta() {
+      try {
+        const raw = localStorage.getItem(PIN_KEY);
+        const now = Date.now();
+        if (!raw) {
+          const init = { pin: '4375', lastReset: now, logs: [{ time: new Date(now).toLocaleString('ko-KR'), msg: '초기 PIN(4375) 설정 완료' }] };
+          localStorage.setItem(PIN_KEY, JSON.stringify(init));
+          return init;
+        }
+        const meta = JSON.parse(raw);
+        if (now - (meta.lastReset || 0) >= ROTATION_MS) {
+          meta.pin = '4375';
+          meta.lastReset = now;
+          meta.logs = [{ time: new Date(now).toLocaleString('ko-KR'), msg: '7일 경과로 PIN이 4375로 자동 초기화되었습니다.' }, ...(meta.logs || [])].slice(0, 30);
+          localStorage.setItem(PIN_KEY, JSON.stringify(meta));
+        }
+        return meta;
+      } catch {
+        return { pin: '4375', lastReset: Date.now(), logs: [] };
+      }
+    }
+
+    function addAuditLog(msg) {
+      try {
+        const meta = loadPinMeta();
+        meta.logs = [{ time: new Date().toLocaleString('ko-KR'), msg }, ...(meta.logs || [])].slice(0, 30);
+        localStorage.setItem(PIN_KEY, JSON.stringify(meta));
+      } catch {}
+    }
+
+    function cloneBackup() {
+      return JSON.parse(JSON.stringify(BACKUP_1975_RP));
+    }
+
+    function normalizeState(parsed) {
+      const base = cloneBackup();
+      const src = parsed && typeof parsed === 'object' ? parsed : {};
+      return {
+        ...base,
+        ...src,
+        records: { ...base.records, ...(src.records || {}) },
+        fed: { ...base.fed, ...(src.fed || {}) },
+        orgs: Array.isArray(src.orgs) ? src.orgs : base.orgs,
+        jobs: Array.isArray(src.jobs) ? src.jobs : base.jobs,
+        privileges: Array.isArray(src.privileges) ? src.privileges : base.privileges,
+        inquiries: Array.isArray(src.inquiries) ? src.inquiries : base.inquiries,
+        criminals: Array.isArray(src.criminals) ? src.criminals : base.criminals,
+        warrants: Array.isArray(src.warrants) ? src.warrants : base.warrants,
+        precincts: Array.isArray(src.precincts) ? src.precincts : base.precincts,
+        customModules: Array.isArray(src.customModules) ? src.customModules : base.customModules
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? normalizeState(JSON.parse(raw)) : cloneBackup();
+      } catch {
+        return cloneBackup();
+      }
+    }
+
+    let state = loadState();
+    let unlocked = false;
+
+    function saveState(reason) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (reason) {
+          addAuditLog(reason);
+          showToast(reason);
+        }
+      } catch (e) {
+        showToast('저장 오류: ' + (e && e.message ? e.message : '용량 초과'));
+      }
+      renderAll();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderRecordList(targetId, cat, limit) {
+      const el = document.getElementById(targetId);
+      if (!el) return;
+      const items = (state.records[cat] || []).slice(0, limit || 999);
+      if (!items.length) {
+        el.innerHTML = '<div class="text-xs text-slate-400 py-3">등록된 기록이 없습니다.</div>';
+        return;
+      }
+      el.innerHTML = items.map((item) => `
+        <article class="rounded-lg border border-slate-200 p-4 hover:border-slate-300 transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">${escapeHtml(item.code)}</span>
+            <span class="text-xs text-slate-500">${escapeHtml(item.dept)}</span>
+          </div>
+          <h4 class="font-bold text-sm text-slate-900">${escapeHtml(item.title)}</h4>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed whitespace-pre-line">${escapeHtml(item.summary)}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderAll() {
+      const logoWrap = document.getElementById('header-logo-wrap');
+      if (logoWrap) {
+        logoWrap.innerHTML = state.logoImage
+          ? `<img src="${escapeHtml(state.logoImage)}" alt="PA 로고" class="w-full h-full object-cover" />`
+          : '<span class="text-xs font-extrabold tracking-widest text-amber-300">PA</span>';
+      }
+      const govWrap = document.getElementById('gov-photo-wrap');
+      if (govWrap) {
+        govWrap.innerHTML = state.governorImage
+          ? `<img src="${escapeHtml(state.governorImage)}" alt="주지사 사진" class="w-full h-full object-cover" />`
+          : '주지사 공식 사진<br />미등록';
+      }
+
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || ''; };
+      setText('gov-name', state.governorName);
+      setText('secretary-name', state.secretaryName);
+      setText('gov-bio', state.governorBio);
+      setText('hero-kicker', state.heroKicker);
+      setText('hero-title', state.heroTitle);
+      setText('hero-subtitle', state.heroSubtitle);
+      setText('hero-quote', state.heroQuote);
+      setText('hero-quote-sub', state.heroQuoteSub);
+      setText('notice-box', state.noticeText);
+      setText('footer-title', state.footerTitle);
+      setText('footer-sub', state.footerSub);
+      setText('footer-note', state.footerNote);
+
+      const laws = state.records.laws || [];
+      const orders = state.records.orders || [];
+      const releases = state.records.releases || [];
+      const archive = state.records.archive || [];
+      setText('stat-total', laws.length + orders.length + releases.length + archive.length);
+      setText('stat-laws', laws.length);
+      setText('stat-orders', orders.length);
+      setText('stat-releases', releases.length);
+
+      renderRecordList('home-recent-releases', 'releases', 3);
+      renderRecordList('home-recent-laws', 'laws', 3);
+      renderRecordList('list-laws', 'laws');
+      renderRecordList('list-orders', 'orders');
+      renderRecordList('list-releases', 'releases');
+      renderRecordList('list-archive', 'archive');
+
+      const orgsGrid = document.getElementById('orgs-grid');
+      if (orgsGrid) {
+        orgsGrid.innerHTML = (state.orgs || []).map((o, idx) => `
+          <div class="rounded-xl border border-slate-200 bg-gradient-to-b from-white to-slate-50/80 p-4 pa-card flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-extrabold tracking-widest text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded">${escapeHtml(o.code || 'DEPT')}</span>
+                <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(o.head || '책임자 미지정')}</span>
+              </div>
+              <div class="font-extrabold text-sm text-[#0d233a]">${escapeHtml(o.name)}</div>
+              <div class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(o.desc)}</div>
+            </div>
+            <div class="flex items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
+              <button type="button" data-edit-org="${idx}" class="px-2.5 py-1 rounded bg-slate-200/80 hover:bg-slate-300 text-[11px] font-semibold text-slate-800">개별 수정</button>
+              <button type="button" data-del-org="${idx}" class="px-2.5 py-1 rounded bg-rose-100 hover:bg-rose-200 text-[11px] font-semibold text-rose-800">삭제</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const fedEl = document.getElementById('fed-metrics');
+      if (fedEl) {
+        fedEl.innerHTML = [
+          ['할인율', state.fed.discountRate],
+          ['연방기금금리', state.fed.fedFunds],
+          ['지급준비율', state.fed.reserveRatio],
+          ['금고 준비금', state.fed.vaultReserves]
+        ].map(([label, val]) => `
+          <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
+            <div class="text-xs text-slate-500">${label}</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">${escapeHtml(val)}</div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('criminal-list').innerHTML = (state.criminals || []).map((c) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3.5 py-2.5 text-xs">
+          <div><strong class="text-slate-900">${escapeHtml(c.citizen)}</strong> · ${escapeHtml(c.charge)}</div>
+          <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">${escapeHtml(c.status)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('warrants-list').innerHTML = (state.warrants || []).map((w) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-rose-200 bg-rose-50/50 px-3.5 py-2.5 text-xs">
+          <div><strong class="text-rose-900">${escapeHtml(w.suspect)}</strong> · ${escapeHtml(w.reason)}</div>
+          <span class="text-rose-700 font-semibold">${escapeHtml(w.issuer)}</span>
+        </div>
+      `).join('');
+
+      const precincts = state.precincts || [];
+      const nums = precincts.map((p) => parseFloat(String(p.turnout || '').replace(/[^0-9.]/g, ''))).filter((n) => !Number.isNaN(n));
+      setText('voter-avg-turnout', nums.length ? (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1) + '%' : '0.0%');
+      setText('voter-precinct-count', String(precincts.length));
+      document.getElementById('precincts-grid').innerHTML = precincts.map((p) => `
+        <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-4 pa-card">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold tracking-wider text-[#0d233a] bg-amber-200/70 px-2 py-0.5 rounded">PHL BOARD</span>
+            <span class="text-xs font-bold text-emerald-700">${escapeHtml(p.status)}</span>
+          </div>
+          <div class="font-extrabold text-sm text-slate-900 mt-2">${escapeHtml(p.name)}</div>
+          <div class="text-xs text-slate-600 mt-1">투표율: <strong class="text-[#0d233a]">${escapeHtml(p.turnout)}</strong></div>
+        </div>
+      `).join('');
+
+      document.getElementById('jobs-list').innerHTML = (state.jobs || []).map((j) => `
+        <article class="rounded-xl border border-slate-200 bg-slate-50/40 p-4 pa-card space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-[#0d233a] bg-amber-200/80 px-2 py-0.5 rounded">${escapeHtml(j.dept)}</span>
+            <span class="text-xs font-bold text-emerald-800">${escapeHtml(j.salary)}</span>
+          </div>
+          <h3 class="font-extrabold text-sm text-slate-900">${escapeHtml(j.title)}</h3>
+          <div class="grid grid-cols-2 gap-1.5 rounded-lg bg-white border border-slate-200/80 p-2.5 text-[11px] text-slate-600">
+            <div><span class="text-slate-400">근무지:</span> <strong>${escapeHtml(j.location)}</strong></div>
+            <div><span class="text-slate-400">마감:</span> <strong>${escapeHtml(j.deadline || '상시')}</strong></div>
+            <div><span class="text-slate-400">직급·호봉:</span> <strong>${escapeHtml(j.grade || '주정부 기준')}</strong></div>
+            <div><span class="text-slate-400">고용형태:</span> <strong>${escapeHtml(j.employmentType || '정규직')}</strong></div>
+            <div class="col-span-2"><span class="text-slate-400">복리후생:</span> ${escapeHtml(j.benefits || '주정부 표준 복리후생')}</div>
+            <div class="col-span-2"><span class="text-slate-400">지원자격:</span> ${escapeHtml(j.qualifications || '내부 기준 충족자')}</div>
+            <div class="col-span-2"><span class="text-slate-400">접수처:</span> ${escapeHtml(j.contact || '주 인사국')}</div>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(j.summary)}</p>
+        </article>
+      `).join('');
+
+      document.getElementById('privilege-posts-list').innerHTML = (state.privileges || []).map((p) => `
+        <div class="rounded-lg border border-amber-300/70 bg-white px-3.5 py-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <strong class="text-[#0d233a]">${escapeHtml(p.role)}</strong>
+            <span class="text-amber-800 font-semibold">${escapeHtml(p.scope)}</span>
+          </div>
+          <div class="text-slate-600 mt-1">${escapeHtml(p.detail)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('inquiries-list').innerHTML = (state.inquiries || []).map((q) => `
+        <article class="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 text-xs space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <strong class="text-slate-900">${escapeHtml(q.subject)}</strong>
+            <span class="text-[11px] font-semibold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">주지사 열람 대상</span>
+          </div>
+          <div class="text-slate-500">${escapeHtml(q.sender)} · ${escapeHtml(q.district)}</div>
+          <p class="text-slate-700 leading-relaxed">${escapeHtml(q.message)}</p>
+        </article>
+      `).join('');
+
+      document.getElementById('custom-modules-wrap').innerHTML = (state.customModules || []).map((m) => `
+        <div class="rounded-xl bg-white border border-slate-200 p-5 pa-card">
+          <div class="text-[10px] font-bold tracking-widest text-amber-700 mb-1">${escapeHtml(m.tag || 'NOTICE')}</div>
+          <h3 class="text-base font-bold text-slate-900">${escapeHtml(m.title)}</h3>
+          <p class="text-sm text-slate-600 mt-1.5 whitespace-pre-line">${escapeHtml(m.body)}</p>
+        </div>
+      `).join('');
+
+      const meta = loadPinMeta();
+      document.getElementById('audit-logs').innerHTML = (meta.logs || []).map((l) => `
+        <div class="rounded bg-slate-50 border border-slate-100 px-3 py-1.5">
+          <span class="text-slate-400 mr-2">${escapeHtml(l.time)}</span>${escapeHtml(l.msg)}
+        </div>
+      `).join('') || '<div class="text-slate-400">기록 없음</div>';
+
+      const fill = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v || ''; };
+      fill('gov-name-input', state.governorName);
+      fill('secretary-name-input', state.secretaryName);
+      fill('gov-bio-input', state.governorBio);
+      fill('logo-url-input', state.logoImage);
+      fill('gov-photo-url-input', state.governorImage);
+      fill('hero-kicker-input', state.heroKicker);
+      fill('hero-quote-input', state.heroQuote);
+      fill('hero-title-input', (state.heroTitle || '').replace(/\n/g, '/n'));
+      fill('hero-subtitle-input', state.heroSubtitle);
+      fill('notice-box-input', state.noticeText);
+      fill('footer-title-input', state.footerTitle);
+      fill('footer-note-input', state.footerNote);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('active', active);
+        btn.classList.toggle('text-slate-300', !active);
+      });
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== 'panel-' + tab);
+      });
+    }
+
+    function openAdminFlow() {
+      if (unlocked) {
+        document.getElementById('admin-modal').classList.remove('hidden');
+        renderAll();
+        return;
+      }
+      const modal = document.getElementById('pin-modal');
+      const input = document.getElementById('pin-input');
+      document.getElementById('pin-error').classList.add('hidden');
+      input.value = '';
+      modal.classList.remove('hidden');
+      input.focus();
+    }
+
+    function readFileAsDataUrl(inputEl) {
+      return new Promise((resolve) => {
+        const file = inputEl && inputEl.files && inputEl.files[0];
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.jump)));
+      document.getElementById('toast-close-btn').addEventListener('click', () => document.getElementById('toast-banner').classList.add('hidden'));
+
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'pennsylvania-1975-rp-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('백업 JSON 파일을 다운로드했습니다.');
+      });
+
+      document.getElementById('import-json-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            state = normalizeState(JSON.parse(String(reader.result || '{}')));
+            saveState('JSON 백업 가져오기 완료');
+          } catch {
+            showToast('올바른 JSON 백업 파일이 아닙니다.');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('open-admin-btn').addEventListener('click', openAdminFlow);
+      document.getElementById('home-admin-btn').addEventListener('click', openAdminFlow);
+      document.getElementById('close-admin-btn').addEventListener('click', () => document.getElementById('admin-modal').classList.add('hidden'));
+
+      document.getElementById('pin-cancel-btn').addEventListener('click', () => document.getElementById('pin-modal').classList.add('hidden'));
+      document.getElementById('pin-submit-btn').addEventListener('click', () => {
+        const meta = loadPinMeta();
+        if (document.getElementById('pin-input').value.trim() === meta.pin) {
+          unlocked = true;
+          document.getElementById('pin-modal').classList.add('hidden');
+          document.getElementById('admin-modal').classList.remove('hidden');
+          addAuditLog('관리자 PIN 인증 성공');
+          renderAll();
+        } else {
+          document.getElementById('pin-error').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('record-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const cat = fd.get('category');
+        state.records[cat] = state.records[cat] || [];
+        state.records[cat].unshift({
+          id: Date.now().toString(),
+          code: String(fd.get('code') || '').trim(),
+          title: String(fd.get('title') || '').trim(),
+          dept: String(fd.get('dept') || '').trim(),
+          summary: String(fd.get('summary') || '').trim()
+        });
+        e.target.reset();
+        saveState(`기록 등록 (${cat})`);
+      });
+
+      document.getElementById('save-branding-btn').addEventListener('click', async () => {
+        state.logoImage = (await readFileAsDataUrl(document.getElementById('logo-file-input'))) || document.getElementById('logo-url-input').value.trim();
+        state.governorImage = (await readFileAsDataUrl(document.getElementById('gov-file-input'))) || document.getElementById('gov-photo-url-input').value.trim();
+        state.governorName = document.getElementById('gov-name-input').value.trim() || state.governorName;
+        state.secretaryName = document.getElementById('secretary-name-input').value.trim() || state.secretaryName;
+        state.governorBio = document.getElementById('gov-bio-input').value.trim() || state.governorBio;
+        saveState('주지사 프로필·로고 수정');
+      });
+
+      document.getElementById('clear-images-btn').addEventListener('click', () => {
+        state.logoImage = '';
+        state.governorImage = '';
+        saveState('로고 및 주지사 사진 초기화');
+      });
+
+      document.getElementById('save-layout-btn').addEventListener('click', () => {
+        state.heroKicker = document.getElementById('hero-kicker-input').value.trim() || state.heroKicker;
+        state.heroQuote = document.getElementById('hero-quote-input').value.trim() || state.heroQuote;
+        state.heroTitle = (document.getElementById('hero-title-input').value || '').replace(/\/n/g, '\n');
+        state.heroSubtitle = document.getElementById('hero-subtitle-input').value.trim() || state.heroSubtitle;
+        state.noticeText = document.getElementById('notice-box-input').value.trim() || state.noticeText;
+        state.footerTitle = document.getElementById('footer-title-input').value.trim() || state.footerTitle;
+        state.footerNote = document.getElementById('footer-note-input').value.trim() || state.footerNote;
+        saveState('배너·안내·푸터 수정');
+      });
+
+      document.getElementById('org-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.orgs.push({
+          code: String(fd.get('code') || 'DEPT').trim(),
+          name: String(fd.get('name')).trim(),
+          head: String(fd.get('head') || '책임자 미지정').trim(),
+          desc: String(fd.get('desc')).trim()
+        });
+        e.target.reset();
+        saveState('정부 조직 추가');
+      });
+
+      document.getElementById('orgs-grid').addEventListener('click', (e) => {
+        const editIdx = e.target.getAttribute('data-edit-org');
+        const delIdx = e.target.getAttribute('data-del-org');
+        if (delIdx !== null) {
+          state.orgs.splice(Number(delIdx), 1);
+          saveState('정부 조직 삭제');
+          return;
+        }
+        if (editIdx !== null) {
+          const i = Number(editIdx);
+          const cur = state.orgs[i];
+          if (!cur) return;
+          const form = document.getElementById('org-edit-form');
+          form.index.value = String(i);
+          form.code.value = cur.code || '';
+          form.name.value = cur.name || '';
+          form.head.value = cur.head || '';
+          form.desc.value = cur.desc || '';
+          document.getElementById('org-edit-modal').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('org-edit-cancel').addEventListener('click', () => document.getElementById('org-edit-modal').classList.add('hidden'));
+      document.getElementById('org-edit-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const i = Number(fd.get('index'));
+        if (!state.orgs[i]) return;
+        state.orgs[i] = {
+          code: String(fd.get('code') || 'DEPT').trim(),
+          name: String(fd.get('name')).trim(),
+          head: String(fd.get('head') || '책임자 미지정').trim(),
+          desc: String(fd.get('desc')).trim()
+        };
+        document.getElementById('org-edit-modal').classList.add('hidden');
+        saveState(`정부 조직 수정: ${state.orgs[i].name}`);
+      });
+
+      document.getElementById('job-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.jobs.unshift({
+          id: Date.now().toString(),
+          title: String(fd.get('title')).trim(),
+          dept: String(fd.get('dept')).trim(),
+          location: String(fd.get('location')).trim(),
+          salary: String(fd.get('salary')).trim(),
+          grade: String(fd.get('grade') || '주정부 기준').trim(),
+          employmentType: String(fd.get('employmentType') || '정규직').trim(),
+          benefits: String(fd.get('benefits') || '주정부 표준 복리후생').trim(),
+          qualifications: String(fd.get('qualifications') || '내부 기준 충족자').trim(),
+          contact: String(fd.get('contact') || '주 인사국').trim(),
+          deadline: String(fd.get('deadline') || '상시').trim(),
+          summary: String(fd.get('summary')).trim()
+        });
+        e.target.reset();
+        saveState('채용공고 등록');
+      });
+
+      document.getElementById('privilege-post-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.privileges.unshift({ id: Date.now().toString(), role: String(fd.get('role')).trim(), scope: String(fd.get('scope')).trim(), detail: String(fd.get('detail')).trim() });
+        e.target.reset();
+        saveState('별도 권한 게시');
+      });
+
+      document.getElementById('inquiry-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.inquiries.unshift({ id: Date.now().toString(), sender: String(fd.get('sender')).trim(), district: String(fd.get('district')).trim(), subject: String(fd.get('subject')).trim(), message: String(fd.get('message')).trim() });
+        e.target.reset();
+        saveState('주지사 문의 접수 완료');
+      });
+
+      document.getElementById('fed-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.fed = {
+          discountRate: String(fd.get('discountRate')).trim(),
+          fedFunds: String(fd.get('fedFunds')).trim(),
+          reserveRatio: String(fd.get('reserveRatio')).trim(),
+          vaultReserves: String(fd.get('vaultReserves')).trim()
+        };
+        saveState('연방준비은행 지표 갱신');
+      });
+
+      document.getElementById('criminal-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.criminals.unshift({ id: Date.now().toString(), citizen: String(fd.get('citizen')).trim(), charge: String(fd.get('charge')).trim(), status: String(fd.get('status')).trim() });
+        e.target.reset();
+        saveState('전과 기록 등록');
+      });
+
+      document.getElementById('warrant-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.warrants.unshift({ id: Date.now().toString(), suspect: String(fd.get('suspect')).trim(), reason: String(fd.get('reason')).trim(), issuer: String(fd.get('issuer')).trim() });
+        e.target.reset();
+        saveState('수배·체포영장 발부');
+      });
+
+      document.getElementById('precinct-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.precincts.push({ name: String(fd.get('name')).trim(), turnout: String(fd.get('turnout')).trim(), status: String(fd.get('status')).trim() });
+        e.target.reset();
+        saveState('선거구 추가');
+      });
+
+      document.getElementById('restore-backup-btn').addEventListener('click', () => {
+        state = cloneBackup();
+        saveState('1975 RP 기본 백업 복원 완료');
+      });
+
+      document.getElementById('force-pin-reset-btn').addEventListener('click', () => {
+        const meta = { pin: '4375', lastReset: Date.now(), logs: [{ time: new Date().toLocaleString('ko-KR'), msg: '관리자 PIN이 4375로 초기화되었습니다.' }, ...(loadPinMeta().logs || [])] };
+        localStorage.setItem(PIN_KEY, JSON.stringify(meta));
+        renderAll();
+        showToast('PIN이 4375로 초기화되었습니다.');
+      });
+
+      document.getElementById('factory-reset-btn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = cloneBackup();
+        saveState('초기 상태로 리셋 완료');
+      });
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
